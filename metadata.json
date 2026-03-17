@@ -1,0 +1,7 @@
+{
+  "name": "FaceGuard Attendance",
+  "description": "AI-powered face recognition attendance system with anti-spoofing detection.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

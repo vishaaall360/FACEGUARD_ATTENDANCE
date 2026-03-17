@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A registered user in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique ID of the user." },
+        "name": { "type": "string", "description": "The full name of the user." },
+        "email": { "type": "string", "description": "The email of the user." },
+        "faceDescriptor": { "type": "array", "items": { "type": "number" }, "description": "The face descriptor vector for recognition." },
+        "role": { "type": "string", "enum": ["admin", "employee"], "description": "The role of the user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user was created." }
+      },
+      "required": ["uid", "name", "email", "faceDescriptor", "role"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "An attendance record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The ID of the user." },
+        "userName": { "type": "string", "description": "The name of the user." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the attendance was marked." },
+        "status": { "type": "string", "enum": ["present", "late"], "description": "The attendance status." },
+        "spoofCheck": { "type": "boolean", "description": "Whether the anti-spoofing check passed." }
+      },
+      "required": ["userId", "userName", "timestamp", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "Attendance",
+      "description": "Attendance logs."
+    }
+  }
+}
